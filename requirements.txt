@@ -13,3 +13,4 @@ streamlit-agraph
 pytest
 sentence-transformers
 tf-keras
+groq

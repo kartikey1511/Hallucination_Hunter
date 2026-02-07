@@ -67,20 +67,27 @@ class KGManager:
 
         # 2. Embedding-based Entity Linking
         # Find similar entities in vector space
-        similar_entities = self.embedding_service.find_similar_entities(subject, top_k=3)
+        similar_entities = self.embedding_service.find_similar_entities(subject, top_k=5)
         
+        all_facts = []
         if similar_entities:
-            # Get the most similar entity
-            best_match = similar_entities[0]['name']
-            
-            # Query Neo4j for facts about this entity
-            query_neighbors = """
-            MATCH (s:Entity {name: $sub})-[r:RELATION]->(o:Entity)
-            RETURN s.name as subject, r.type as relation, o.name as object
-            """
-            return self.run_query(query_neighbors, {"sub": best_match})
+            # Gather facts from ALL significantly similar entities
+            for match in similar_entities:
+                # distance is cosine distance (1 - similarity if using 'cosine' in ChromaDB)
+                # For ChromaDB 'cosine' space, distance = 1.0 - similarity
+                # A distance of 0.6 means 0.4 similarity - much more lenient.
+                if match['distance'] > 0.6: 
+                    continue
+                    
+                # Bidirectional search: find all facts where this entity is either subject or object
+                query_neighbors = """
+                MATCH (e1:Entity {name: $ent})-[r:RELATION]-(e2:Entity)
+                RETURN e1.name as subject, r.type as relation, e2.name as object
+                """
+                facts = self.run_query(query_neighbors, {"ent": match['name']})
+                all_facts.extend(facts)
         
-        return []
+        return all_facts
 
     def get_all_nodes(self):
         return self.run_query("MATCH (n) RETURN n.name LIMIT 50")

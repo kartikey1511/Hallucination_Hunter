@@ -1,8 +1,8 @@
-# 🕵️ KG-RAG Hallucination Hunter
+#  KG-RAG Hallucination Hunter
 
 An advanced AI auditing system that uses **Knowledge Graph Augmented Retrieval (KG-RAG)** to detect and attribute hallucinations in LLM outputs. Anchoring Large Language Models in structured symbolic truth.
 
-## 🚀 Key Features
+##  Key Features
 
 -   **Hybrid Verification Engine**: Combines deterministic graph matching, semantic embedding similarity, and an LLM-based referee for high-fidelity fact-checking.
 -   **Knowledge Builder**: Automatically extract atomic triples from trusted documents and populate a Neo4j Knowledge Graph.
@@ -11,7 +11,7 @@ An advanced AI auditing system that uses **Knowledge Graph Augmented Retrieval (
 -   **Interactive Visualization**: Explore the constructed Knowledge Graph directly in the UI.
 -   **Comprehensive Reporting**: Generates LaTeX-ready project reports summarizing architecture and verification results.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 -   **Frontend**: Streamlit
 -   **Graph DB**: Neo4j
@@ -19,7 +19,7 @@ An advanced AI auditing system that uses **Knowledge Graph Augmented Retrieval (
 -   **LLM**: Google Gemini (gemini-1.5-flash) / Groq (Llama 3.3)
 -   **Embeddings**: Sentence-Transformers (`all-MiniLM-L6-v2`)
 
-## 📦 Setup & Installation
+##  Setup & Installation
 
 1.  **Clone the Repository**:
     ```bash
@@ -46,17 +46,17 @@ An advanced AI auditing system that uses **Knowledge Graph Augmented Retrieval (
     streamlit run frontend/app.py
     ```
 
-## 🎯 Usage Guide
+##  Usage Guide
 
 1.  **Build Knowledge**: Go to the **Knowledge Builder** page, paste a trusted article (e.g., a biography), and click "Process and Add to KG".
 2.  **Hunt Hallucinations**: Go to the **Hallucination Hunter** page, paste any text you want to audit, and click "Audit Content".
 3.  **Manage Facts**: Use the **KB Manager** to view, edit, or delete specific triples from your database.
 
-## 📐 Architecture
+##  Architecture
 
 -   `backend/services/`: Core logic for extraction, graph management, and verification.
 -   `frontend/pages/`: Modular Streamlit UI layouts.
 -   `chroma_db/`: Local persistent vector storage for entity linking.
 
-## 📄 License
+##  License
 MIT License - Created for the Dataforge Hackathon.
